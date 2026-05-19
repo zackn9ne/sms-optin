@@ -1,149 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Calendar SMS Opt-In</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zero Sum Projects</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1173d4",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Manrope"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f0f4f8;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.1);
-      max-width: 520px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .header {
-      background: #4285f4;
-      color: white;
-      padding: 28px 32px;
-    }
-    .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
-    .header p { font-size: 14px; opacity: 0.85; }
-    .body { padding: 32px; }
-    .field { margin-bottom: 20px; }
-    label { display: block; font-size: 14px; font-weight: 500; color: #333; margin-bottom: 6px; }
-    label span.req { color: #d93025; margin-left: 2px; }
-    input[type="text"], input[type="tel"] {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      font-size: 15px;
-      color: #202124;
-      transition: border-color 0.15s;
-      outline: none;
-    }
-    input:focus { border-color: #4285f4; box-shadow: 0 0 0 3px rgba(66,133,244,0.15); }
-    .consent-box {
-      background: #f8f9fa;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 24px;
-    }
-    .consent-box label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-weight: 400;
-      color: #444;
-      font-size: 14px;
-      line-height: 1.5;
-      cursor: pointer;
-    }
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: #4285f4;
-      cursor: pointer;
-    }
-    button[type="submit"] {
-      width: 100%;
-      padding: 12px;
-      background: #4285f4;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    button[type="submit"]:hover { background: #3367d6; }
-    button[type="submit"]:disabled { background: #a8c7fa; cursor: not-allowed; }
-    .success {
-      display: none;
-      text-align: center;
-      padding: 40px 32px;
-    }
-    .success .icon { font-size: 48px; margin-bottom: 16px; }
-    .success h2 { font-size: 20px; color: #1e8e3e; margin-bottom: 8px; }
-    .success p { color: #666; font-size: 14px; }
-    .footer {
-      padding: 16px 32px;
-      border-top: 1px solid #f0f0f0;
-      font-size: 12px;
-      color: #999;
-      text-align: center;
+      min-height: max(884px, 100dvh);
     }
   </style>
 </head>
-<body>
-  <div class="card">
-    <div class="header">
-      <h1>Daily Calendar SMS Opt-In</h1>
-      <p>Sign up to receive a daily SMS with your calendar schedule each morning.</p>
-    </div>
-    <div class="body" id="formBody">
-      <form id="optinForm">
-        <div class="field">
-          <label for="name">Full Name <span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="Jane Smith" required>
-        </div>
-        <div class="field">
-          <label for="phone">Mobile Phone Number <span class="req">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
-        </div>
-        <div class="consent-box">
-          <label>
-            <input type="checkbox" id="consent" name="consent" required>
-            I agree to receive a daily SMS calendar briefing from +1 (855) 728-2052. Message frequency is once per day. Message and data rates may apply. Reply STOP at any time to unsubscribe.
-          </label>
-        </div>
-        <button type="submit" id="submitBtn">Submit</button>
-      </form>
-    </div>
-    <div class="success" id="successMsg">
-      <div class="icon">✅</div>
-      <h2>You're signed up!</h2>
-      <p>You'll start receiving your daily calendar briefing via SMS from +1 (855) 728-2052.<br><br>Reply STOP at any time to unsubscribe.</p>
-    </div>
-    <div class="footer">
-      Your information is used only to send you your personal daily calendar summary. &nbsp;·&nbsp;
-      <a href="privacy.html" style="color:#4285f4;text-decoration:none;">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="terms.html" style="color:#4285f4;text-decoration:none;">Terms &amp; Conditions</a>
-    </div>
-  </div>
-
-  <script>
-    document.getElementById('optinForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('formBody').querySelector('form').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
-    });
-  </script>
-</body>
-</html>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative min-h-screen w-full">
+<header class="absolute top-0 left-0 right-0 z-10 p-4">
+<nav class="flex justify-between items-center text-white">
+<h1 class="text-xl font-bold">Zero Sum</h1>
+<button>
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</nav>
+</header>
+<main>
+<section class="relative h-[60vh] min-h-[480px] bg-cover bg-center text-white" style='background-image: linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.7) 100%), url("https://images.unsplash.com/photo-1554147090-e1221a04a025?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");'>
+<div class="absolute inset-0 flex flex-col items-start justify-end p-6 @container">
+<div class="max-w-lg">
+<h1 class="text-4xl @[480px]:text-5xl font-extrabold leading-tight tracking-tight">Zero Sum Projects</h1>
+<p class="mt-2 text-base @[480px]:text-lg">Streamlining your creative vision with precision and financial clarity.</p>
+<button class="mt-6 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors">
+              Explore Services
+            </button>
+</div>
+</div>
+</section>
+<section class="py-16 px-6 @container">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl @[480px]:text-4xl font-extrabold text-background-dark dark:text-background-light">Our Services</h2>
+<p class="mt-2 text-base @[480px]:text-lg text-background-dark/70 dark:text-background-light/70">We offer tailored solutions to support your creative projects from concept to completion.</p>
+</div>
+<div class="grid grid-cols-1 @[480px]:grid-cols-2 @[768px]:grid-cols-3 gap-8">
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-background-light dark:border-background-dark/20 shadow-sm">
+<div class="bg-primary/10 text-primary p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28h-4v8a8,8,0,0,1-16,0v-8H104a8,8,0,0,1,0-16h36a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h4V72a8,8,0,0,1,16,0v8h16a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24A28,28,0,0,1,168,148Z"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-background-dark dark:text-background-light">Financial Management</h3>
+<p class="mt-1 text-sm text-background-dark/70 dark:text-background-light/70">Detailed budget tracking and financial reporting to keep your project on track.</p>
+</div>
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-background-light dark:border-background-dark/20 shadow-sm">
+<div class="bg-primary/10 text-primary p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-background-dark dark:text-background-light">Project Coordination</h3>
+<p class="mt-1 text-sm text-background-dark/70 dark:text-background-light/70">Seamless coordination of all project phases, ensuring timely delivery and quality.</p>
+</div>
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-background-light dark:border-background-dark/20 shadow-sm">
+<div class="bg-primary/10 text-primary p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44L47.66,76,128,32Zm0,192V133.78L40,90v85.78L128,224Zm88-48.22L128,219.57V133.78l88-48V175.78Z"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-background-dark dark:text-background-light">Procurement</h3>
+<p class="mt-1 text-sm text-background-dark/70 dark:text-background-light/70">Efficient sourcing and purchasing of materials, optimizing costs and timelines.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-primary/5 dark:bg-primary/10 py-16 px-6">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="text-3xl @[480px]:text-4xl font-extrabold text-background-dark dark:text-background-light">Ready to elevate your projects?</h2>
+<p class="mt-2 text-base @[480px]:text-lg text-background-dark/70 dark:text-background-light/70">Contact us today to discuss how we can support your creative endeavors.</p>
+<button class="mt-8 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors">
+            Get Started
+          </button>
+</div>
+</section>
+</main>
+<footer class="py-12 px-6 text-center text-background-dark/60 dark:text-background-light/60">
+<div class="flex justify-center gap-6 mb-4">
+<a class="hover:text-primary transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
+</a>
+<a class="hover:text-primary transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84a12,12,0,1,1,88,72,12,12,0,0,1-12,12Z"></path></svg>
+</a>
+</div>
+<p class="text-sm">© 2024 Zero Sum Projects LLC</p>
+<p class="text-xs mt-2">
+  <a class="hover:text-primary transition-colors" href="privacy.html">Privacy Policy</a>
+  &nbsp;·&nbsp;
+  <a class="hover:text-primary transition-colors" href="terms.html">Terms &amp; Conditions</a>
+</p>
+</footer>
+</div>
+</body></html>

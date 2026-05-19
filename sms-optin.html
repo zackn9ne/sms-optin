@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Calendar SMS Opt-In</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .header {
+      background: #4285f4;
+      color: white;
+      padding: 28px 32px;
+    }
+    .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+    .header p { font-size: 14px; opacity: 0.85; }
+    .body { padding: 32px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 500; color: #333; margin-bottom: 6px; }
+    label span.req { color: #d93025; margin-left: 2px; }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #202124;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+    input:focus { border-color: #4285f4; box-shadow: 0 0 0 3px rgba(66,133,244,0.15); }
+    .consent-box {
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .consent-box label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #4285f4;
+      cursor: pointer;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button[type="submit"]:hover { background: #3367d6; }
+    button[type="submit"]:disabled { background: #a8c7fa; cursor: not-allowed; }
+    .success {
+      display: none;
+      text-align: center;
+      padding: 40px 32px;
+    }
+    .success .icon { font-size: 48px; margin-bottom: 16px; }
+    .success h2 { font-size: 20px; color: #1e8e3e; margin-bottom: 8px; }
+    .success p { color: #666; font-size: 14px; }
+    .footer {
+      padding: 16px 32px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Daily Calendar SMS Opt-In</h1>
+      <p>Sign up to receive a daily SMS with your calendar schedule each morning.</p>
+    </div>
+    <div class="body" id="formBody">
+      <form id="optinForm">
+        <div class="field">
+          <label for="name">Full Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+        </div>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="consent" name="consent" required>
+            I agree to receive a daily SMS calendar briefing from +1 (855) 728-2052. Message frequency is once per day. Message and data rates may apply. Reply STOP at any time to unsubscribe.
+          </label>
+        </div>
+        <button type="submit" id="submitBtn">Submit</button>
+      </form>
+    </div>
+    <div class="success" id="successMsg">
+      <div class="icon">✅</div>
+      <h2>You're signed up!</h2>
+      <p>You'll start receiving your daily calendar briefing via SMS from +1 (855) 728-2052.<br><br>Reply STOP at any time to unsubscribe.</p>
+    </div>
+    <div class="footer">
+      Your information is used only to send you your personal daily calendar summary. &nbsp;·&nbsp;
+      <a href="privacy.html" style="color:#4285f4;text-decoration:none;">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="terms.html" style="color:#4285f4;text-decoration:none;">Terms &amp; Conditions</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('optinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formBody').querySelector('form').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
